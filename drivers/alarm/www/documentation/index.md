@@ -26,6 +26,28 @@ lost connection. **Require code to arm** can follow Home Assistant or always or
 never ask for a code, and an optional **Alarm Code** is sent when the keypad
 sends none.
 
+## Naming the arm modes
+
+The keypad calls the arm modes Home, Away, Night, Vacation and Custom Bypass. To
+use other names:
+
+1. Type them in the **Name for arm** settings under **Properties**. Leave one
+   empty for its standard name.
+1. Wait about 15 seconds, until **Arm mode names** asks for a restart.
+1. Restart the controller. The keypad then shows the names, and driver updates
+   keep them.
+
+**Keep Home (or Stay) and Away if you can.** Under other names, Control4's own
+events, conditions and variables for armed home or armed away stop working. Use
+this driver's **State** variable instead. It says **Armed home** or **Armed
+away** whatever the name.
+
+Name the modes before you program the alarm. Programming that arms by a standard
+name keeps working, but a test of the partition's armed type needs the new name.
+With more than one HA Alarm Panel, all use the names set on the first one added.
+
+## Programming
+
 In Programming, **Exit delay started**, **Exit delay ended**, **Entry delay
 started** and **Entry delay ended** follow the alarm's delays, and **Device
 became unavailable** fires once when Home Assistant stops reporting the alarm.

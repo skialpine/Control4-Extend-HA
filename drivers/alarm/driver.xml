@@ -118,6 +118,43 @@
         </items>
       </property>
       <property>
+        <name>Arm mode names</name>
+        <type>STRING</type>
+        <readonly>true</readonly>
+        <default />
+        <description>Whether the keypad shows the names below yet, and a warning when Control4 counts on a name you changed.</description>
+      </property>
+      <property>
+        <name>Name for arm home</name>
+        <type>STRING</type>
+        <default />
+        <description>What the keypad calls this mode. Empty means Home. Warning: with any name but Home or Stay, Control4's own armed home events, conditions and variables stop working. Restart the controller when Arm mode names asks.</description>
+      </property>
+      <property>
+        <name>Name for arm away</name>
+        <type>STRING</type>
+        <default />
+        <description>What the keypad calls this mode. Empty means Away. Warning: with any name but Away, Control4's own armed away events, conditions and variables stop working. Restart the controller when Arm mode names asks.</description>
+      </property>
+      <property>
+        <name>Name for arm night</name>
+        <type>STRING</type>
+        <default />
+        <description>What the keypad calls this mode. Empty means Night. Restart the controller when Arm mode names asks.</description>
+      </property>
+      <property>
+        <name>Name for arm vacation</name>
+        <type>STRING</type>
+        <default />
+        <description>What the keypad calls this mode. Empty means Vacation. Restart the controller when Arm mode names asks.</description>
+      </property>
+      <property>
+        <name>Name for arm custom bypass</name>
+        <type>STRING</type>
+        <default />
+        <description>What the keypad calls this mode. Empty means Custom Bypass. Restart the controller when Arm mode names asks.</description>
+      </property>
+      <property>
         <name>Entity ID</name>
         <type>STRING</type>
         <readonly>false</readonly>

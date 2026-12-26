@@ -4,6 +4,7 @@ local contract = require("ha.contract")
 local Endpoint = require("ha.endpoint-adapter")
 local values = require("lib.values")
 local notifications = require("ha.notifications")
+local names = require("ha.alarm-names")
 local zones = require("ha.alarm-zones")
 local partitionCommands = require("ha.endpoint-families").alarm_control_panel.proxyCommands["security.c4i"]
 
@@ -15,18 +16,16 @@ local states = {
   disarming = { "Disarming", "ARMED" },
   triggered = { "Alarm triggered", "ALARM" },
 }
+-- Control4's name, Home Assistant's name, and the bit that says the alarm supports it.
 local modes = {
-  { "Home", "home", 1 },
-  { "Away", "away", 2 },
-  { "Night", "night", 4 },
-  { "Vacation", "vacation", 32 },
-  { "Custom Bypass", "custom_bypass", 16 },
+  { names.standard[1], "home", 1 },
+  { names.standard[2], "away", 2 },
+  { names.standard[3], "night", 4 },
+  { names.standard[4], "vacation", 32 },
+  { names.standard[5], "custom_bypass", 16 },
 }
-local modeByLabel = {}
-for _, mode in ipairs(modes) do
-  local label, name = mode[1], mode[2]
-  modeByLabel[label] = mode
-  states["armed_" .. name] = { "Armed " .. label:lower(), "ARMED", label }
+for index, mode in ipairs(modes) do
+  states["armed_" .. mode[2]] = { "Armed " .. mode[1]:lower(), "ARMED", index }
 end
 
 -- The legacy alarm let the installer turn arm modes off; these never add a
@@ -78,7 +77,7 @@ local function decode(state, attributes)
   return {
     label = native[1],
     native = native[2],
-    nativeType = native[3] or "",
+    mode = native[3],
     state = state,
     features = features,
     -- What Home Assistant supports before the Offer arm settings remove modes.
@@ -108,13 +107,19 @@ local function armed(state)
   return state:match("^armed_") ~= nil
 end
 
+-- What a notification calls the state: the installer's name for an arm mode, or the standard one.
+local function title(current)
+  local custom = current.mode and names.custom(current.mode)
+  return custom and "Armed " .. custom or current.label
+end
+
 -- The setting and message for a change of partition state, if one notifies:
 -- armed once the arming delay has ended, disarmed from any other state, and the
 -- alarm going off. A panel that re-arms itself after going off is not newly
 -- armed.
 local function notification(current, previous, name)
   if armed(current.state) and not armed(previous.state) and previous.state ~= "triggered" then
-    return "Notify when armed", name .. " is " .. current.label:lower() .. "."
+    return "Notify when armed", name .. " is " .. title(current):gsub("^A", "a") .. "."
   elseif current.state == "disarmed" then
     return "Notify when disarmed", name .. " is disarmed."
   elseif current.state == "triggered" then
@@ -134,7 +139,7 @@ local function publish(current, previous, kind, adapter)
     local name = notifications.deviceName()
     local setting, message = notification(current, previous, name)
     if setting then
-      notifications.notify(setting, name .. ": " .. current.label, message)
+      notifications.notify(setting, name .. ": " .. title(current), message)
     end
   end
   if kind == "lost" then
@@ -155,7 +160,7 @@ local function publish(current, previous, kind, adapter)
   if not current or not previous or current.state ~= previous.state or current.disarmCode ~= previous.disarmCode then
     local command = kind == "state" and previous and "PARTITION_STATE" or "PARTITION_STATE_INIT"
     local state = current and current.native or "OFFLINE"
-    local detail = current and current.nativeType or ""
+    local detail = current and current.mode and names.name(current.mode) or ""
     local params = { STATE = state, TYPE = detail, CODE_REQUIRED_TO_CLEAR = current and current.disarmCode or false }
     -- Home Assistant reports no delay length; the installer's setting drives the countdown.
     local delay = state == "EXIT_DELAY" and delaySeconds("Exit delay (seconds)")
@@ -190,7 +195,7 @@ local function alarmCommand(owner, disarm, params)
   end
   local action = "alarm_disarm"
   if not disarm then
-    local mode = modeByLabel[params.ArmType]
+    local mode = modes[names.index(params.ArmType)]
     if not mode or bit.band(state.features, mode[3]) == 0 then
       local reason = mode
           and bit.band(state.reported, mode[3]) ~= 0
@@ -245,6 +250,9 @@ local function install(owner)
       return owner.consumer ~= nil and owner.entity ~= nil and owner.consumer:refreshSelected()
     end)
   end
+  for _, name in ipairs(names.properties) do
+    owner:handle(OPC, (name:gsub("%W+", "_")), names.changed)
+  end
   -- The native handler traces parameters before checking where a message belongs.
   for _, binding in ipairs({ PANEL, PARTITION }) do
     RFP.suppressDebug[binding] = RFP.suppressDebug[binding] or {}
@@ -269,6 +277,7 @@ local function install(owner)
   end)
   OPC.suppressDebug = OPC.suppressDebug or {}
   OPC.suppressDebug["Alarm Code"] = true
+  names.start()
   C4:SendToProxy(PARTITION, "PARTITION_ENABLED", { ENABLED = "true" }, "NOTIFY")
   C4:SendToProxy(PANEL, "PANEL_INITIALIZED", {}, "NOTIFY")
   owner.stopZones = zones.install(owner, PANEL, PARTITION)

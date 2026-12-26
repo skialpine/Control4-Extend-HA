@@ -1261,6 +1261,18 @@
           "source_path": "template/test/test_lock_conformance.lua",
           "sha256": "8067a877f8593c5f7f1bbf64284d805a5d4222d4f984ec2e2c656fc9e51b77b3",
           "changes": "Unmodified copy"
+        },
+        {
+          "path": "src/lib/own-package.lua",
+          "source_path": "template/src/lib/own-package.lua",
+          "sha256": "786fc92f68adc7a4ebc73dac47aeeae907a96f913e25251d9909cd0bd4bd5847",
+          "changes": "Not in the pinned revision; pending upstream: https://github.com/finitelabs/control4-driver-template/pull/378"
+        },
+        {
+          "path": "test/test_own_package.lua",
+          "source_path": "template/test/test_own_package.lua",
+          "sha256": "77a1fb334ef197be7286c452b5f85892da685c7e963e6871726a1d8836cc01ca",
+          "changes": "Not in the pinned revision; pending upstream: https://github.com/finitelabs/control4-driver-template/pull/378"
         }
       ]
     },
