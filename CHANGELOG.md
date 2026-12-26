@@ -20,6 +20,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2026122601 - 2026-12-26
+
 ### Added
 
 - Added the HA Lock events **Online**, **Offline**, **Low battery**, **Command
