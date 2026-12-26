@@ -45,6 +45,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
   property, no longer the variable of the same name.
 - Changed HA Lock to refuse editing or deleting a user that changed or went away
   in Home Assistant after you opened **Users**. Open **Users** again first.
+- Changed the Quick Setup messages for a driver that is out of date or could not
+  be added. They no longer point to separate driver files.
 
 ### Fixed
 
@@ -52,6 +54,13 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
   you choose a different Home Assistant lock.
 - Fixed HA Lock putting back an old PIN when you saved a user whose PIN had
   changed in Home Assistant while **Users** was open.
+
+### Removed
+
+- Removed the other drivers' files from the release page and the ZIP. HA Extend
+  Connector contains them and is the only driver to load. If the installed
+  release is older than v2026122501, load the new HA Extend Connector by hand
+  once.
 
 ## v2026122502 - 2026-12-25
 
