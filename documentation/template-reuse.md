@@ -18,7 +18,7 @@ code.
 | `module/connected_light.lua` XML parsing, color conversion and native publishing      | XML helpers, `lib.light.color` / `.range`, `lib.light` native output                                | Paddle-link target resolution and watched target transport adapter         |
 | Custom `module/button_link.lua` output/hold work                                      | `lib.light` link/hold behavior and persistent `lib.bindings` for additional declared buttons        | Gesture freshness, sequence/session validation and release on source loss  |
 | Coordinator `InstallDrivers` and homegrown deployment sequencing                      | `ha.selected-companions` on the template's binding helpers                                          | Explicit selected-device preview, room/name decisions and rerun records    |
-| Per-driver update checks and settings                                                 | `lib.github-updater`, `lib.update-settings`, `lib.driver-filenames`                                 | Temporary release lookup during the repository rename                      |
+| Per-driver update checks and settings                                                 | `lib.github-updater`, `lib.update-settings`, `lib.driver-filenames`                                 | None                                                                       |
 | Prototype Python build scripts and Base loader/submodule                              | Copier Makefile, preprocessor, dependency discovery, driverpackager and package tools               | Small suite-specific integrity/inventory/release checks                    |
 | Prototype `module/json.lua`                                                           | Template `JSON.lua` with its supported strict null/array options                                    | Boundary schema checks; never lose null/object/array distinctions          |
 
@@ -365,7 +365,7 @@ template's GitHub updater, which uses the same `InstallDrivers` reload handling.
 The template's embedded-driver setting takes source folder names, while the
 packaging recipe assumes those names are also the published archive names. The
 recipe resolves them from each `driver.c4zproj`. The build checks that the
-Coordinator carries the same archive bytes as the standalone releases. The
+Coordinator carries the same archive bytes as the packages it built. The
 commissioning simulator checks confirmation, existing files and retry after the
 bundle or write is unavailable.
 
