@@ -20,6 +20,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2026122602 - 2026-12-26
+
 ### Added
 
 - Added **Name for arm** settings to HA Alarm Panel, so the keypad can show your
