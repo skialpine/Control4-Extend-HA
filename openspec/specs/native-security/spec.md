@@ -64,6 +64,21 @@ Lock and Alarm Panel SHALL expose supported native controls, modes and Programmi
 - **WHEN** an alarm panel supports only home and away arming
 - **THEN** Control4 offers the supported arm modes and the applicable disarm workflow
 
+### Requirement: Arm mode names
+Alarm Panel SHALL let the installer name each arm mode in Properties, with an empty name meaning Control4's standard one, and SHALL keep the names through driver updates. It SHALL say when a controller restart is needed to show them, and SHALL warn before and after a change to a name Control4's own Programming counts on (Home, for which Stay also serves, and Away). It SHALL refuse a name that belongs to another mode. Programming that arms by a standard name SHALL keep arming the same mode.
+
+#### Scenario: The installer names a mode
+- **WHEN** the installer types a name for arm night and restarts the controller
+- **THEN** the keypad lists that name, choosing it arms night in Home Assistant, and the partition reports that name while armed
+
+#### Scenario: The installer renames Away
+- **WHEN** the installer types a name for arm away
+- **THEN** Properties warns that Control4's own Programming for armed away stops working
+
+#### Scenario: A driver update
+- **WHEN** an update installs a new Alarm Panel driver
+- **THEN** the driver puts the installer's names back without being asked
+
 ### Requirement: Security action credentials
 Security actions SHALL use the selected endpoint and its supported credential policy. PINs and codes MUST be excluded from catalog results, user-facing errors, routine logs and exported diagnostics. Discovery and verification MUST NOT originate a physical security action.
 

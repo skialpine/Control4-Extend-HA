@@ -313,6 +313,13 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Added
+
+- Added **Name for arm** settings to HA Alarm Panel, so the keypad can show your
+  own name for each arm mode. Restart the controller when **Arm mode names**
+  asks. Keep Home (or Stay) and Away where you can: Control4's own Programming
+  counts on those names.
+
 ## v2026122601 - 2026-12-26
 
 ### Added

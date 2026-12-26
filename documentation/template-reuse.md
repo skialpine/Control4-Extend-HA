@@ -1102,3 +1102,12 @@ Five choices are specific to this suite:
 
 `test_ha_lock.lua` checks the adapter, and the template's conformance kit runs
 the driver over `test/lock_rigs.lua`.
+
+## A driver's own package
+
+`lib.own-package` changes a file in the driver's own installed package. HA Alarm
+Panel keeps the installer's arm mode names with it. **No template release has it
+yet.** It comes from
+[pull request 378](https://github.com/finitelabs/control4-driver-template/pull/378),
+which the pinned `59374f3` does not include. Take it from the first release that
+has it.
