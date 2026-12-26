@@ -301,8 +301,14 @@ lists what changed.
 
 # <span style="color:#109EFF">Support</span>
 
-If you have a question or a problem, file an issue on GitHub. Include the
-release, your Home Assistant version, the driver and the exact status it showed.
-Leave out tokens, certificate keys and private names.
+If you have a question or an idea, start a discussion on GitHub:
+
+https://github.com/skialpine/Control4-Extend-HA/discussions
+
+If something does not work, file an issue:
 
 https://github.com/skialpine/Control4-Extend-HA/issues/new
+
+For a question or a problem, include the release, your Home Assistant version,
+the driver and the exact status it showed. Leave out tokens, certificate keys
+and private names.
