@@ -230,6 +230,11 @@ Set **Log Mode** to **Print** first: the Lua tab then says **Updated driver(s)**
 or **No driver updates available**. **Driver Version** shows the installed
 release. If an update stops partway, choose **Update Drivers** again.
 
+An update takes about 10 minutes: 5 for HA Extend Connector, then 5 for the
+other drivers. The wait lets Control4 save settings you just changed. Don't
+change settings until it finishes, because an update can undo a very recent
+change.
+
 Update by hand, by installing the new `HA.Coordinator.c4z`, if the installed
 release is older than 2026122501, or if you keep a certificate file in the
 driver's folder.

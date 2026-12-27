@@ -11,6 +11,7 @@ local M = {}
 
 local PARTITION = 5002
 local STATUS, ATTEMPT = "Arm mode names", "ArmModeNamesAttempt"
+local SAVING = "Saving the names. This takes about 5 minutes. Don't change settings or restart until then"
 local LATER = "A newer version is waiting to load. The names are saved when it does"
 local FAILED = "Not saved. The keypad keeps its old names. Change one to try again"
 -- Saving reloads the driver, so it waits this long after a change for the installer to type the next name.
@@ -117,12 +118,18 @@ local function apply()
   if not installed or persist:get(ATTEMPT) == attempt then
     return FAILED
   end
-  persist:set(ATTEMPT, attempt)
+  -- It is an attempt only once the update is sent: a restart during the wait before that loses the update. Without
+  -- GetDriverFileName the reload can come before that is known here.
+  if not C4.GetDriverFileName then
+    persist:set(ATTEMPT, attempt)
+  end
   xml = xml:gsub(ARM_STATES, function()
     return "<arm_states>" .. list .. "</arm_states>"
   end)
-  UpdateProperty(STATUS, "Saving the names" .. warning(names))
-  ownPackage.install(file, "driver.xml", xml):next(nil, function(reason)
+  UpdateProperty(STATUS, SAVING .. warning(names))
+  ownPackage.install(file, "driver.xml", xml):next(function()
+    persist:set(ATTEMPT, attempt)
+  end, function(reason)
     log:error("The arm mode names could not be saved: %s", tostring(reason))
     -- Nothing was installed, so the next start may try again.
     local later = reason == ownPackage.NEWER

@@ -33,9 +33,11 @@ use other names:
 
 1. Type them in the **Name for arm** settings under **Properties**. Leave one
    empty for its standard name.
-1. Wait about 15 seconds, until **Arm mode names** asks for a restart.
-1. Restart the controller. The keypad then shows the names, and driver updates
-   keep them.
+1. Wait about 5 minutes, until **Arm mode names** asks for a restart. The driver
+   waits so that Control4 saves your other changes first. Don't change settings
+   or restart the controller until then.
+1. Restart the controller. The keypad then shows the names. A driver update
+   keeps them, but takes about 5 minutes more to put them back in.
 
 **Keep Home (or Stay) and Away if you can.** Under other names, Control4's own
 events, conditions and variables for armed home or armed away stop working. Use

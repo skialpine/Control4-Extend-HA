@@ -1131,3 +1131,17 @@ It refuses to change a stored package whose file differs from the running
 driver's, unless it made that change itself. They differ while a newer version
 waits to load, and the old `driver.xml` must not go into it. The names are put
 in when that version starts.
+
+## The wait before a driver update
+
+A driver update puts back the properties Director last saved, so a setting
+changed shortly before it was lost. `InstallDrivers` now writes the files at
+once and asks Director to update the devices five minutes later.
+`embedded:prepare` doesn't wait, so Quick Setup and a Media Player's app install
+stay quick. `lib.own-package` installs through `InstallDrivers`, so HA Alarm
+Panel's arm mode names wait too.
+
+**No template release has this yet.** The six copies it changes are pending
+upstream in
+[pull request 380](https://github.com/finitelabs/control4-driver-template/pull/380)
+at `534ed5a`. Take them as delivered once that request merges or closes.

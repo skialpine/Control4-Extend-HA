@@ -215,8 +215,8 @@
         {
           "path": "CONTRIBUTING.md",
           "source_path": "template/CONTRIBUTING.md.jinja",
-          "sha256": "b78c6d622cd7798c1af8cc0c00e5b2c06d6c746e318edecfa4f751c0643be040",
-          "changes": "Unmodified copy"
+          "sha256": "b5826b733978bdfd1cde6e105c6af9b44965de20583a06e1895ad1ed4660bf0f",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": ".gitignore",
@@ -443,8 +443,8 @@
         {
           "path": "test/test_companions.lua",
           "source_path": "template/test/test_companions.lua",
-          "sha256": "de61f477889c128052665381bac456b1d2e107dbfae97922910e69c7c546f5de",
-          "changes": "Unmodified copy"
+          "sha256": "b1bc7bd901755e236c451e95b036990b81b8680c7842f484f8356da6d07c3122",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": "test/test_nonfinite_numbers.lua",
@@ -629,8 +629,8 @@
         {
           "path": "src/lib/utils.lua",
           "source_path": "template/src/lib/utils.lua",
-          "sha256": "d5884b748610ece8e91c93a6825d5026badbd81f3c833e2fb7956d82bd913aa2",
-          "changes": "Unmodified copy"
+          "sha256": "df95bb67ca7e92783de7201cd2b9ab03f7060d29541c9c4e860d08a2c82644e3",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": "src/lib/support-code.lua",
@@ -1073,8 +1073,8 @@
         {
           "path": "test/test_github_updater.lua",
           "source_path": "template/test/test_github_updater.lua",
-          "sha256": "bc95e9331750923ae8d183832c413d3da182820d282eadeee16b7f5ad4dbdce6",
-          "changes": "Unmodified copy"
+          "sha256": "0bcba485d3bb56071a15f52c044f0918b37cbcd9a0bf6a30875545a988567e4d",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": "test/test_persist.lua",
@@ -1097,14 +1097,14 @@
         {
           "path": "src/lib/embedded.lua",
           "source_path": "template/src/lib/embedded.lua",
-          "sha256": "c978ea9742f58df73390a6d8edd4f75d828ea6a279c6796bbb9b0a67f19f02ae",
-          "changes": "Unmodified copy"
+          "sha256": "7c1bcb42707328c0d46956497ef83583bdbe9daaf2427c29e8cfe0f6233346fc",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": "test/test_embedded_drivers.lua",
           "source_path": "template/test/test_embedded_drivers.lua",
-          "sha256": "38dbd0c7c70e131c5f10c5a1e76b620ddce3c2d4c7a2365ea024947351d8b7d1",
-          "changes": "Unmodified copy"
+          "sha256": "3bf0f93dba9b944ba0c69c5853a961d0842c06dad6448ed122a56d4aab45038c",
+          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
           "path": "tools/check-loads.lua",
