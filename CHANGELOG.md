@@ -20,6 +20,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2026122701 - 2026-12-27
+
 ### Fixed
 
 - Fixed a setting changed just before a driver update, or just before HA Alarm
