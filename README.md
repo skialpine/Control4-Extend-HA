@@ -317,6 +317,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2026122603 - 2026-12-26
+
 ### Changed
 
 - Changed the **Support** section of the guide: questions and ideas now go to
