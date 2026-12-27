@@ -33,8 +33,10 @@ change names its upstream pull request in its `changes` text, and the copy is
 taken as delivered once that request merges or closes. Restore any other changed
 copy you find.
 
-A file recorded as owned by this project is not a template copy; keep its
-changes.
+The one exception is `src/lib/own-package.lua` with its test,
+`test/test_own_package.lua`. This project owns it, so it is not a template copy;
+keep its changes. Never treat or record another file as owned by this project
+without the owner's approval for that file.
 
 # Predecessor drivers
 
