@@ -1,3 +1,4 @@
+local nextStep = require("extend.blind_step")
 local Relay = require("extend.relay")
 -- Standard Home Assistant covering features shared by the two native surfaces.
 local contract = require("ha.contract")
@@ -248,16 +249,17 @@ local function step(adapter, axis)
   elseif adapter.definition.toggleReverses then
     -- A door stops if it can, and otherwise acts like Toggle.
     return M.command(adapter, M.movement(state, axis) and M.has(state, axis.stop) and axis.stop or "toggle")
-  elseif M.movement(state, axis) then
-    return M.command(adapter, axis.stop)
   end
   local position = state[axis.level]
-  if position == 0 or axis == lift and state.status == "closed" then
-    return M.command(adapter, axis.open)
-  elseif position == 100 or axis == lift and state.status == "open" and position == nil then
-    return M.command(adapter, axis.close)
-  elseif position and adapter.coverDirection then
-    return M.command(adapter, adapter.coverDirection == "opening" and axis.close or axis.open)
+  if axis == lift and state.status == "closed" then
+    -- Some covers say closed a few percent from 0.
+    position = 0
+  elseif axis == lift and state.status == "open" and position == nil then
+    position = 100
+  end
+  local action = nextStep(position, M.movement(state, axis), position and adapter.coverDirection)
+  if action then
+    return M.command(adapter, axis[action])
   end
   -- Stopped partway with no movement seen since the driver started.
   return adapter:refuse(

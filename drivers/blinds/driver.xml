@@ -211,6 +211,6 @@
         <class><classname>CONTACT_SENSOR</classname></class>
       </classes>
     </connection>
-    <!-- #embed ../../src/ha/cover-step-connection.xml -->
+    <!-- #embed ../../src/extend/blind-step-connection.xml -->
   </connections>
 </devicedata>

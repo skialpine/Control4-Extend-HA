@@ -234,6 +234,25 @@ T.eq("Back on lift it shows the lift, as the type it had", told(), {
   "stopped 30",
 })
 
+T.section("One button opens, stops and closes a blind")
+local function step(state, attributes)
+  attributes.supported_features = attributes.supported_features or 15
+  rig.send("state", state, attributes)
+  local before = #rig.requests
+  ReceivedFromProxy(203, "DO_CLICK")
+  return #rig.requests > before and rig.lastRequest().service or nil
+end
+start()
+T.eq("closed a little above 0, it opens", step("closed", { current_position = 3 }), "open_cover")
+T.eq("moving, it stops", step("opening", { current_position = 20 }), "stop_cover")
+T.eq("stopped on the way up, it closes", step("open", { current_position = 40 }), "close_cover")
+T.eq("open without a position, it closes", step("open", {}), "close_cover")
+start()
+T.eq("partway with no movement seen, it does nothing", step("open", { current_position = 40 }), nil)
+local slats = { supported_features = 112 }
+step("opening", slats)
+T.eq("slats that report no tilt do nothing", step("open", slats), nil)
+
 T.eq("No timer failed", clock.errors, {})
 clock.restore()
 T.finish()

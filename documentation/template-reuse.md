@@ -1063,6 +1063,21 @@ adds `resources/extend/connector-only.mk`, which lists only the Coordinator's
 file on a release. This project doesn't use `extend.keypad_lights`, which can
 now show a state on an older dimmer's buttons.
 
+## Extend Template v0.0.21
+
+`extend.fan`, `extend.blind`, `extend.blind_step` and `extend.observed_light`
+come from this project, which now runs the shared copies. Control4-Extend-C4
+uses the same ones.
+
+- `ha.fan-adapter` and `ha.blind-native` supply Home Assistant's state and send
+  its commands. The shared modules run the Control4 proxy and button links.
+- `ha.cover-controls` still decides which service moves a cover. The one-button
+  blind takes its next move from `extend.blind_step`.
+- `ha.connected-light` keeps the binding and the trace. Reading and commanding
+  the linked light is shared.
+
+Connection, property and Programming IDs are unchanged.
+
 ## Lock library
 
 The Copier answers add `lock`, so HA Lock uses the template's `lib.lock` for its

@@ -1,8 +1,6 @@
-local Lighting = require("extend.lighting")
+local Observed = require("extend.observed_light")
 local Settle = require("extend.settle")
 -- A connected Control4 light owns its own level, presets, scenes and ramps.
-local Color = require("lib.light.color")
-local Settings = require("lib.light.settings")
 local contract = require("ha.contract")
 local ids = require("ha.identities")
 local foundation = require("ha.foundation")
@@ -13,17 +11,11 @@ require("lib.utils")
 local Target = {}
 Target.__index = Target
 local CLASS = "BUTTON_LINK"
-local POWER, LEVEL, COLOR, CAPS = 1000, 1001, 1200, 6661
-local VARIABLES = { POWER, LEVEL, COLOR, CAPS }
+local POWER, CAPS = Observed.POWER, Observed.CAPS
 local ROLES = { "top", "toggle", "bottom" }
 local RETRY_TIMER = "HA.Connected.Target"
 local RELEASE_RETRIES = 3
 local TRACE_LABEL = "Linked light trace"
-local POWER_COMMANDS = { ON = "ON", DYNAMIC_ON = "ON", OFF = "OFF", DYNAMIC_OFF = "OFF", TOGGLE = "TOGGLE" }
-local LEVEL_COMMANDS = { SET_LEVEL = true, RAMP_TO_LEVEL = true, SET_BRIGHTNESS_TARGET = true }
-local STOP_COMMANDS = { SET_BRIGHTNESS_STOP = "brightnessStop", SET_COLOR_STOP = "colorStop" }
--- The proxy's fixed device brightness presets: Default On and Off.
-local DEFAULT_ON_PRESET_ID, OFF_PRESET_ID = 1, 2
 -- Why a command was not sent to the linked light: the trace's words, and the
 -- result Last Command Result explains (ha.setup-page).
 local NOT_SENT = {
@@ -42,21 +34,7 @@ local NOT_SENT = {
   director = { "Director did not accept the command", "connected_not_sent" },
 }
 
-local function number(value, low, high)
-  value = tonumber(value)
-  return value and value >= low and value <= high and value or nil
-end
-
-local function boolean(value)
-  if type(value) == "string" then
-    value = value:lower()
-  end
-  if value == true or value == 1 or value == "true" or value == "1" then
-    return true
-  elseif value == false or value == 0 or value == "false" or value == "0" then
-    return false
-  end
-end
+local boolean = Observed.boolean
 
 local function own()
   return tonumber(C4:GetDeviceID())
@@ -164,47 +142,6 @@ local function resolve(link, ownIds)
   return #valid == 1 and valid[1] or nil, #valid > 1
 end
 
-local function capabilities(xml, device)
-  local caps = {}
-  if type(xml) == "string" and #xml <= 65536 and xml:find("<DynamicCapabilities", 1, true) then
-    local ok, parsed = pcall(ParseXml, xml)
-    if ok and type(parsed) == "table" and type(parsed.DynamicCapabilities) == "table" then
-      caps = parsed.DynamicCapabilities
-    end
-  end
-  if boolean(caps.dimmer) == true and caps.ramp_level == nil then
-    -- Director's dynamic capabilities variable omits this deprecated field.
-    -- Its native setup response still reports whether the target supports ramps.
-    local ok, setup = pcall(function()
-      local response = SendUIRequest(device, "GET_SETUP", {})
-      if type(response) == "string" and #response <= 65536 then
-        return Select(ParseXml(response), "setup")
-      end
-    end)
-    if ok and type(setup) == "table" then
-      caps.ramp_level = boolean(setup.ramp_level)
-      caps.brightness_rate_max = number(setup.brightness_rate_max, 1, 999999) or caps.brightness_rate_max
-    end
-  end
-  return caps
-end
-
-local function reportColor(raw, color, cct)
-  if type(raw) ~= "string" or #raw > 128 then
-    return nil
-  end
-  local x, y, mode = raw:match("^%s*([^,]+),([^,]+),([^,]+)%s*$")
-  x, y, mode = number(x, 0, 1), number(y, 0.000001, 1), number(mode, 0, 1)
-  if not x or not y or x + y > 1.000001 then
-    return nil
-  end
-  if color and mode == 0 then
-    return { x = x, y = y, mode = Color.FULL }
-  elseif cct and mode == 1 then
-    return { x = x, y = y, mode = Color.CCT }
-  end
-end
-
 function Target.new(changed, releaseFailed)
   return setmetatable({ changed = changed, releaseFailed = releaseFailed, links = {}, held = {} }, Target)
 end
@@ -256,7 +193,7 @@ end
 
 function Target:_seed(target)
   target.loading = true
-  for _, variable in ipairs(VARIABLES) do
+  for _, variable in ipairs(Observed.variables) do
     if self.target ~= target then
       return
     end
@@ -401,58 +338,12 @@ function Target:state()
   end
   if not target.caps or target.capsSource ~= target.values[CAPS] then
     target.capsSource = target.values[CAPS]
-    target.caps = capabilities(target.capsSource, target.device)
+    target.caps = Observed.capabilities(target.capsSource, target.device)
   end
-  local caps = target.caps
-  local on, level = nil, number(target.values[LEVEL], 0, 100)
-  -- After a controller restart Director shows a wireless light as off until it reports.
-  if Settle.ready(target.device) then
-    on = boolean(target.values[POWER])
-  end
-  local dims = boolean(caps.dimmer)
-  if dims == nil then
-    dims = level ~= nil
-  end
-  local ready = on ~= nil and (not on or not dims or (level ~= nil and level > 0))
-  local color = boolean(caps.supports_color) == true
-  local min, max =
-    number(caps.color_correlated_temperature_min, 1, 99999), number(caps.color_correlated_temperature_max, 1, 99999)
-  local cct = boolean(caps.supports_color_correlated_temperature)
-      and min
-      and max
-      and min <= max
-      and { minK = min, maxK = max }
-    or nil
-  local reportedColor = reportColor(target.values[COLOR], color, cct)
-  local ramps = dims and boolean(caps.ramp_level) == true
-  local maxMs = number(caps.brightness_rate_max, 1, 999999) or 65535
-  local controls = {
-    ramp = ramps,
-    brightnessStop = dims and boolean(caps.supports_brightness_stop) == true,
-    colorStop = reportedColor ~= nil and boolean(caps.supports_color_stop) == true,
-    colorRateMax = number(caps.color_rate_max, 0, 999999) or 0,
-    colorRateMin = number(caps.color_rate_min, 0, 999999) or 0,
-  }
-  return {
-    id = target.device,
-    name = target.name,
-    reason = not ready and self.reason or nil,
-    ready = ready,
-    reachable = on ~= nil,
-    controls = controls,
-    device = {
-      dims = dims,
-      color = color and reportedColor ~= nil,
-      cct = reportedColor and cct or nil,
-      levelSteps = 100,
-      fade = ramps and { kind = "device", maxMs = maxMs }
-        or { kind = "own", own = { onMs = 0, offMs = 0, changeMs = 0 } },
-      feedback = { shows = "position", refresh = false },
-    },
-    report = ready
-        and { kind = "push", on = on, level = dims and (on and level / 100 or 0) or nil, color = reportedColor }
-      or nil,
-  }
+  local state = Observed.state(target.values, target.caps, Settle.ready(target.device))
+  state.id, state.name = target.device, target.name
+  state.reason = not state.ready and self.reason or nil
+  return state
 end
 
 function Target:_send(operation, command, parameters)
@@ -479,117 +370,26 @@ function Target:_send(operation, command, parameters)
   return sent, not sent and "director" or nil
 end
 
-local function colorIntent(state, params)
-  local x, y = number(params.LIGHT_COLOR_TARGET_X, 0, 1), number(params.LIGHT_COLOR_TARGET_Y, 0.000001, 1)
-  local kelvin = number(params.LIGHT_COLOR_TARGET_COLOR_CORRELATED_TEMPERATURE, 1, 99999)
-  local mode = kelvin and 1 or number(params.LIGHT_COLOR_TARGET_MODE or 0, 0, 1)
-  local rate = params.LIGHT_COLOR_TARGET_RATE or params.LIGHT_COLOR_TARGET_COLOR_RATE or params.RATE
-  local data = {}
-  if kelvin then
-    local range = state.device.cct
-    if not range or not number(kelvin, range.minK, range.maxK) then
-      return nil
-    end
-    data.LIGHT_COLOR_TARGET_COLOR_CORRELATED_TEMPERATURE = kelvin
-  elseif (mode == 0 and state.device.color or mode == 1 and state.device.cct) and x and y and x + y <= 1.000001 then
-    data.LIGHT_COLOR_TARGET_X, data.LIGHT_COLOR_TARGET_Y = x, y
-  else
-    return nil
-  end
-  if rate ~= nil then
-    -- A rate outside the target's range is fitted to it rather than dropping the command.
-    rate = number(rate, 0, math.huge)
-    if not rate then
-      return nil
-    end
-    rate = math.max(state.controls.colorRateMin, math.min(rate, state.controls.colorRateMax))
-    data.LIGHT_COLOR_TARGET_RATE, data.LIGHT_COLOR_TARGET_COLOR_RATE, data.RATE = rate, rate, rate
-  end
-  data.LIGHT_COLOR_TARGET_MODE = mode
-  return data
-end
-
-function Target.handlesCommand(command)
-  return POWER_COMMANDS[command] ~= nil
-    or LEVEL_COMMANDS[command] == true
-    or STOP_COMMANDS[command] ~= nil
-    or command == "SET_COLOR_TARGET"
-end
+Target.handlesCommand = Observed.handles
 
 function Target:isAppTarget(device)
   local target = self.target
   return target ~= nil and (target.device == device or target.link.device == device)
 end
 
-local function route(state, command, params, onPreset)
-  if not state or not state.reachable then
-    return nil, "unreachable"
-  end
-  local power = POWER_COMMANDS[command]
-  if power then
-    return "connected." .. power:lower(), power
-  elseif LEVEL_COMMANDS[command] then
-    local level = number(params.LEVEL or params.LIGHT_BRIGHTNESS_TARGET, 0, 100)
-    if level == nil then
-      return nil, "level"
-    end
-    local preset, origin =
-      tonumber(params.LIGHT_BRIGHTNESS_TARGET_PRESET_ID), tonumber(params.LIGHT_BRIGHTNESS_TARGET_PRESET_ORIGIN)
-    local nativePreset = command == "SET_BRIGHTNESS_TARGET"
-      and (origin == nil or origin == Settings.PRESET_ORIGIN_DEVICE)
-    if nativePreset and level == 0 and preset == OFF_PRESET_ID then
-      -- Director can translate Navigator Off into a preset with the source's ramp rate.
-      -- The linked light owns its Off transition, just as it owns the On preset.
-      return "connected.off", "OFF"
-    end
-    local requestedRate = params.TIME or params.RATE
-    local rate = requestedRate ~= nil and number(requestedRate, 0, state.device.fade.maxMs or 65535) or nil
-    if requestedRate ~= nil and rate == nil then
-      return nil, "rate"
-    end
-    if
-      nativePreset
-      and level > 0
-      and (preset == (onPreset or DEFAULT_ON_PRESET_ID) or preset == Settings.PREVIOUS_ON_PRESET_ID)
-    then
-      return "connected.on", "ON", nil, preset
-    end
-    local operation, action, data = Lighting.route(state.device.dims, state.controls.ramp, level, rate)
-    return operation and "connected." .. operation or nil, action, data
-  elseif command == "SET_COLOR_TARGET" then
-    local data = colorIntent(state, params)
-    if data then
-      return "connected.color", command, data
-    end
-    return nil, "color"
-  elseif STOP_COMMANDS[command] then
-    if state.controls[STOP_COMMANDS[command]] then
-      return "connected.stop", command
-    end
-    return nil, "stop"
-  end
-  return nil, "command"
-end
-
-local function brightnessDetails(params)
-  local level = number(params.LEVEL or params.LIGHT_BRIGHTNESS_TARGET, 0, 100)
-  local rate = number(params.TIME or params.RATE, 0, 999999)
-  return (level and (" %g%%"):format(level) or "") .. (rate and (" over %g ms"):format(rate) or "")
-end
-
 -- Returns whether the command was sent, the On preset it used, and, when it
 -- was not sent, the result that explains why in Last Command Result.
 function Target:command(command, params, onPreset)
-  local operation, forwarded, data, preset = route(self.current, command, params, onPreset)
+  local operation, forwarded, data, preset = Observed.route(self.current, command, params, onPreset)
   local sent, reason = false, forwarded
   if operation then
-    sent, reason = self:_send(operation, forwarded, data)
+    sent, reason = self:_send("connected." .. operation, forwarded, data)
   end
   local why = not sent and NOT_SENT[reason] or nil
   if self:_tracing() and Target.handlesCommand(command) then
-    local request = command .. (LEVEL_COMMANDS[command] and brightnessDetails(params) or "")
+    local request = command .. Observed.details(command, params)
     if sent then
-      self:_trace(request .. " forwarded as " .. forwarded .. (data and brightnessDetails(data) or ""))
+      self:_trace(request .. " forwarded as " .. forwarded .. (data and Observed.details(forwarded, data) or ""))
     else
       self:_trace(request .. " not forwarded: " .. why[1])
     end
