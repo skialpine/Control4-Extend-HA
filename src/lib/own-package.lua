@@ -5,7 +5,8 @@ local bit = require("bit")
 require("drivers-common-public.global.lib")
 require("lib.utils")
 
-local OwnPackage = {}
+-- NEWER is the reason when the driver store holds a newer version that has not loaded.
+local OwnPackage = { NEWER = "a newer version of the driver is waiting to load" }
 
 -- What each part of a zip starts with: a file, its entry in the list at the end, and the end of that list.
 local LOCAL, CENTRAL, FINISH = "PK\3\4", "PK\1\2", "PK\5\6"
@@ -53,8 +54,9 @@ end
 --- @param zip string
 --- @param name string The file's path in the zip.
 --- @param contents string
+--- @param current string? The running driver's file. Raises NEWER when the zip has another that was not changed here.
 --- @return string zip
-function OwnPackage.replaced(zip, name, contents)
+function OwnPackage.replaced(zip, name, contents, current)
   local finish = #zip - 21
   assert(finish > 0 and zip:sub(finish, finish + 3) == FINISH, "the package is missing or not a plain zip")
   local at, files, directory, offset, found = number(zip, finish + 16, 4) + 1, {}, {}, 0, false
@@ -70,6 +72,11 @@ function OwnPackage.replaced(zip, name, contents)
     local file = zip:sub(start, start + head + number(entry, 21, 4) - 1)
     if entry:sub(47, 46 + nameSize) == name then
       found = true
+      -- Method 0 is an earlier change made here, which Director may not have loaded yet.
+      local ours = number(entry, 11, 2) == 0
+      if current and not ours and number(entry, 17, 4) ~= crc32(current) then
+        error(OwnPackage.NEWER, 0)
+      end
       -- Method 0 is stored; the date and time between it and the checksum stay.
       local sums = bytes(crc32(contents), 4) .. bytes(#contents, 4):rep(2)
       file = file:sub(1, 8) .. bytes(0, 2) .. file:sub(11, 14) .. sums .. file:sub(27, head) .. contents
@@ -96,7 +103,8 @@ end
 
 --- Installs this driver's package again with one file changed. This reloads every item of this driver in the project:
 --- they share the package, so let one of them decide what is in it. A driver update puts the built file back. To keep
---- the change, compare `read` with it when the driver starts, and install again only when they differ.
+--- the change, compare `read` with it when the driver starts, and install again only when they differ. While the driver
+--- store holds a newer package that has not loaded, it rejects: `contents` was made from the running one's file.
 --- @param package string This driver's own file name. C4:GetDriverFileName gives it, but some OS versions lack that.
 --- @param name string The file's path in the package.
 --- @param contents string
@@ -105,9 +113,10 @@ end
 function OwnPackage.install(package, name, contents)
   local ok, body = pcall(function()
     assert(contents ~= "", "the new " .. name .. " is empty")
+    local current = OwnPackage.read(name)
     UnlockC4ZRoot()
     C4:FileSetDir("C4Z_ROOT")
-    return OwnPackage.replaced(FileRead(package), name, contents)
+    return OwnPackage.replaced(FileRead(package), name, contents, current)
   end)
   if not ok then
     return reject(body)

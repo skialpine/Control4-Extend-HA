@@ -11,6 +11,7 @@ local M = {}
 
 local PARTITION = 5002
 local STATUS, ATTEMPT = "Arm mode names", "ArmModeNamesAttempt"
+local LATER = "A newer version is waiting to load. The names are saved when it does"
 local FAILED = "Not saved. The keypad keeps its old names. Change one to try again"
 -- Saving reloads the driver, so it waits this long after a change for the installer to type the next name.
 local SETTLE = 15000
@@ -123,7 +124,12 @@ local function apply()
   UpdateProperty(STATUS, "Saving the names" .. warning(names))
   ownPackage.install(file, "driver.xml", xml):next(nil, function(reason)
     log:error("The arm mode names could not be saved: %s", tostring(reason))
-    UpdateProperty(STATUS, FAILED)
+    -- Nothing was installed, so the next start may try again.
+    local later = reason == ownPackage.NEWER
+    if later then
+      persist:set(ATTEMPT, nil)
+    end
+    UpdateProperty(STATUS, later and LATER or FAILED)
   end)
 end
 

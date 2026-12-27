@@ -1,5 +1,4 @@
 -- lib.own-package: one file of a driver's own package changed, and the rest left as it is.
--- The template owns this file.
 --
 -- Run from the driver root:
 --   make test
@@ -73,4 +72,12 @@ ShimFiles("C4Z_ROOT")["example.c4z"] = "not a zip"
 install(RENAMED)
 T.contains("a file that is not a zip", reason, "not a plain zip")
 T.eq("is not installed", installed, nil)
+ShimFiles("C4Z_ROOT")["example.c4z"] = ZIP
+ShimFiles("C4Z")["driver.xml"] = XML:gsub("Home", "Older")
+install(RENAMED)
+T.eq("a newer version that has not loaded", reason, ownPackage.NEWER)
+T.eq("is left as it is", installed, nil)
+ShimFiles("C4Z_ROOT")["example.c4z"] = CHANGED
+install(XML)
+T.eq("an earlier change that has not loaded is replaced", #installed, 1)
 T.finish()
