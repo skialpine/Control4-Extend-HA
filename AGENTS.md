@@ -33,6 +33,9 @@ change names its upstream pull request in its `changes` text, and the copy is
 taken as delivered once that request merges or closes. Restore any other changed
 copy you find.
 
+A file recorded as owned by this project is not a template copy; keep its
+changes.
+
 # Predecessor drivers
 
 Each suite driver offers one feature set: the superset of its BP, legacy and
