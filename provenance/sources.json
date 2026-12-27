@@ -629,7 +629,7 @@
         {
           "path": "src/lib/utils.lua",
           "source_path": "template/src/lib/utils.lua",
-          "sha256": "df95bb67ca7e92783de7201cd2b9ab03f7060d29541c9c4e860d08a2c82644e3",
+          "sha256": "d15dea49b8b424276ee071c937668183fec8bdda8a06f2dcc3300c885c1a6066",
           "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {
@@ -1103,7 +1103,7 @@
         {
           "path": "test/test_embedded_drivers.lua",
           "source_path": "template/test/test_embedded_drivers.lua",
-          "sha256": "3bf0f93dba9b944ba0c69c5853a961d0842c06dad6448ed122a56d4aab45038c",
+          "sha256": "6a8af4ecd9da927707fd8e32f8fcc765ec47a2d1745738b8cda17f57cea433be",
           "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
         },
         {

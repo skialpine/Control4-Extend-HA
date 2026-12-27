@@ -1141,7 +1141,11 @@ once and asks Director to update the devices five minutes later.
 stay quick. `lib.own-package` installs through `InstallDrivers`, so HA Alarm
 Panel's arm mode names wait too.
 
+Adding a device during the wait unpacks the new file, which hid that the other
+devices still ran the old version. `GetDriverVersion` now gives the oldest
+version a device runs, so an interrupted update is still tried again.
+
 **No template release has this yet.** The six copies it changes are pending
 upstream in
 [pull request 380](https://github.com/finitelabs/control4-driver-template/pull/380)
-at `534ed5a`. Take them as delivered once that request merges or closes.
+at `d8b8df4`. Take them as delivered once that request merges or closes.
