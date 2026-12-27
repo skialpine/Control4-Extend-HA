@@ -317,6 +317,11 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Fixed
+
+- Fixed HA Alarm Panel saving its arm mode names over a newer version that was
+  waiting to load.
+
 ## v2026122603 - 2026-12-26
 
 ### Changed

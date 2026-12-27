@@ -1265,14 +1265,14 @@
         {
           "path": "src/lib/own-package.lua",
           "source_path": "template/src/lib/own-package.lua",
-          "sha256": "786fc92f68adc7a4ebc73dac47aeeae907a96f913e25251d9909cd0bd4bd5847",
-          "changes": "Not in the pinned revision; pending upstream: https://github.com/finitelabs/control4-driver-template/pull/378"
+          "sha256": "fd78845d62e4910ed9583e3d2810385d81b80535a0e02b8e4785250f530464fa",
+          "changes": "Owned by this project. Offered upstream and closed without merging: https://github.com/finitelabs/control4-driver-template/pull/378"
         },
         {
           "path": "test/test_own_package.lua",
           "source_path": "template/test/test_own_package.lua",
-          "sha256": "77a1fb334ef197be7286c452b5f85892da685c7e963e6871726a1d8836cc01ca",
-          "changes": "Not in the pinned revision; pending upstream: https://github.com/finitelabs/control4-driver-template/pull/378"
+          "sha256": "5b71aa066520aa55cebb50163b713c59e5cbe2f13930532febe08f55293f7824",
+          "changes": "Owned by this project. Offered upstream and closed without merging: https://github.com/finitelabs/control4-driver-template/pull/378"
         }
       ]
     },

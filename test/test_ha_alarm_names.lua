@@ -179,7 +179,15 @@ function ownPackage.install()
 end
 typed("night", "Late")
 T.eq("is shown", status(), "Not saved. The keypad keeps its old names. Change one to try again")
-ownPackage.install = install
+ownPackage.NEWER = "newer"
+function ownPackage.install()
+  return reject(ownPackage.NEWER)
+end
+typed("night", "Later")
+T.eq("a newer version is waiting", status(), "A newer version is waiting to load. The names are saved when it does")
+ownPackage.install, installs = install, {}
+start()
+T.eq("and the next start saves them", #installs, 1)
 
 T.section("A BP alarm updated in place")
 -- The screens keep its four modes until the restart.
