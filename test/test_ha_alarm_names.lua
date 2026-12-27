@@ -173,6 +173,21 @@ start()
 T.eq("a driver.xml that can't be read is left alone", #installs, 0)
 release()
 
+T.section("A restart before the update is sent")
+function ownPackage.install()
+  installs[#installs + 1] = PACKAGE
+  return require("deferred").new()
+end
+installs = {}
+typed("night", "Sleep")
+T.eq(
+  "the names are being saved",
+  status(),
+  "Saving the names. This takes about 5 minutes. Don't change settings or restart until then" .. WARNING
+)
+start()
+T.eq("the next start saves them again", #installs, 2)
+
 T.section("A save that fails")
 function ownPackage.install()
   return reject("no room")

@@ -1175,11 +1175,11 @@ end
 T.section("A Media Player's app install reaches the Coordinator only for Media App packages")
 do
   local savedInstall = InstallDrivers
-  local installs, answer = {}, nil
+  local installs, answer, written = {}, nil, { "HA.Media.Apps.c4z" }
   function InstallDrivers(packages)
     installs[#installs + 1] = packages
     answer = deferred.new()
-    return answer
+    return answer, written
   end
   local f = fixture()
   local a = f.consumer(21)
@@ -1188,14 +1188,15 @@ do
   end)
   f.ack(1)
   local files = { "HA.Media.Apps.c4z" }
+  ShimFiles("C4Z_ROOT")[files[1]] = "Installed apps"
   local result = operation(f, a, "install_apps", "media_player.lab", { files = files })
   T.eq("the Coordinator installs exactly the requested package", installs, {
     { { name = "HA.Media.Apps.c4z", firstUse = true } },
   })
-  ShimFiles("C4Z_ROOT")[files[1]] = "Installed apps"
-  answer:resolve({ "HA.Media.Apps.c4z" })
+  T.eq("the player hears it is installed, before its players update", result.value, { status = "installed" })
   ShimFiles("C4Z_ROOT")[files[1]] = nil
-  T.eq("the player hears it is installed", result.value, { status = "installed" })
+  -- As when writing the file failed.
+  written = nil
   local failed = operation(f, a, "install_apps", "media_player.lab", { files = files })
   answer:reject("could not write the driver store")
   T.eq("a failed install is reported as failed", failed.failure, { kind = "request_failed" })
@@ -1209,8 +1210,10 @@ do
   local slow = operation(f, a, "install_apps", "media_player.lab", { files = files })
   clock.run(45000)
   T.eq("an install with no answer times out", slow.failure, { kind = "timeout" })
+  function InstallDrivers()
+    return resolve({}), {}
+  end
   local missing = operation(f, a, "install_apps", "media_player.lab", { files = files })
-  answer:resolve({})
   T.eq("an install that leaves the file out of the driver store is reported as failed", missing.failure, {
     kind = "request_failed",
   })

@@ -20,6 +20,13 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Fixed
+
+- Fixed a setting changed just before a driver update, or just before HA Alarm
+  Panel saves its arm mode names, going back to its old value. The drivers now
+  wait 5 minutes first, so an update takes about 10 minutes in all. In the
+  update to this release, HA Extend Connector itself doesn't wait yet.
+
 ## v2026122604 - 2026-12-26
 
 ### Fixed
