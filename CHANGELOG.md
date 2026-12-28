@@ -20,6 +20,11 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Fixed
+
+- Fixed devices staying on an older version when a driver update was interrupted
+  after a new device of the same type was added.
+
 ## v2026122701 - 2026-12-27
 
 ### Fixed
