@@ -2,7 +2,7 @@
 
 This project builds on the Home Assistant drivers by BP / bphillips09 and uses
 the Finite Labs Control4 Driver Template under AGPL-3.0. The
-[Finite Labs v0.10.30 release](https://github.com/finitelabs/control4-driver-template/tree/v0.10.30)
+[Finite Labs v0.10.33 release](https://github.com/finitelabs/control4-driver-template/tree/v0.10.33)
 supplies the embedded driver API and startup checks.
 
 The vendored libraries retain their original notices. Control4's
@@ -14,9 +14,9 @@ pinned sources and [NOTICE](../NOTICE) for credits.
 ## Extend template
 
 The extension answers select the
-[Control4-Extend-Template v0.0.21](https://github.com/skialpine/Control4-Extend-Template/tree/v0.0.21).
+[Control4-Extend-Template v0.0.27](https://github.com/skialpine/Control4-Extend-Template/tree/v0.0.27).
 Its SHA-256 is
-`9d79f80e2dcc86e13cfbc5256c9e672bac165b0240b81d63fdc00f10dca2dfec`.
+`ad820304c3452a037d67a52eda8902d2f09aabb00d2ad817e27fb4a2ea54e146`.
 
 To reproduce the hash, sort the relative paths of `copier.yml` and every file
 under `template/` by path component, as Python sorts `PurePosixPath` objects.

@@ -179,7 +179,7 @@
     {
       "id": "finitelabs/template",
       "repository": "https://github.com/finitelabs/control4-driver-template",
-      "revision": "59374f3d3b98dd4fe5f1184b9d7e620502bf1180",
+      "revision": "025e83b77142961f7a349c7382f2967d7b586f8a",
       "credit": "Finite Labs / Derek Miller and template contributors",
       "terms": "AGPL-3.0",
       "permission": "established",
@@ -197,7 +197,7 @@
         {
           "path": ".copier-answers.yml",
           "source_path": "template/{{ _copier_conf.answers_file }}.jinja",
-          "sha256": "eb777586cd2afe2193231217d4e8859cf4583c3d494e8b06b5c99bca8d1c295b",
+          "sha256": "f01667fb78964d44069d9b071dc5136e31d254ae7c0e172510a156dfa4e04c10",
           "changes": "Unmodified copy"
         },
         {
@@ -215,8 +215,8 @@
         {
           "path": "CONTRIBUTING.md",
           "source_path": "template/CONTRIBUTING.md.jinja",
-          "sha256": "b5826b733978bdfd1cde6e105c6af9b44965de20583a06e1895ad1ed4660bf0f",
-          "changes": "A driver update waits five minutes, so a recent setting is saved first, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380"
+          "sha256": "563552ee3ec4ac0f1c7ac228461940b6c84900220058e95588c3ef3d8a895553",
+          "changes": "The wait before a driver update and the lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/380 and https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": ".gitignore",
@@ -257,7 +257,7 @@
         {
           "path": "tools/preprocess.py",
           "source_path": "template/tools/preprocess.py",
-          "sha256": "5728b854ebc3a410babc86daf9bbf9529c021c191c6ff1c11ff589a8fc5d91bd",
+          "sha256": "876bfbfa86c792dc60ac312a82a4d64dfdeb2c2f230c8bb1cdf1701d94bd5eaf",
           "changes": "Unmodified copy"
         },
         {
@@ -305,7 +305,7 @@
         {
           "path": "tools/test_preprocess.py",
           "source_path": "template/tools/test_preprocess.py",
-          "sha256": "db9fd9bc4653203f7292f3f66c3a47e81b5bec02aaf806c44617db1d27fec49a",
+          "sha256": "72df5a03d51c51b573ffffc1142174aca9937c08c64eccaec15a75744761c8b6",
           "changes": "Unmodified copy"
         },
         {
@@ -953,7 +953,7 @@
         {
           "path": "src/lib/thermostat/display.lua",
           "source_path": "template/src/lib/thermostat/display.lua",
-          "sha256": "aad6a4a338b7cd62fced6af23ea61b7852dc4feb5ff4a08e3cf2474b996bc11d",
+          "sha256": "532e838993302fcb4e6ef549c896e5c27e4e2e2a806df0221fd7e6f794edc50c",
           "changes": "Unmodified copy"
         },
         {
@@ -1140,127 +1140,127 @@
           "path": "src/lib/lock.lua",
           "source_path": "template/src/lib/lock.lua",
           "sha256": "7b7ce71b44a8f6b1d559a82d9d8d9adae3672e476a7e42cdf675d4f519e386f5",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/battery.lua",
           "source_path": "template/src/lib/lock/battery.lua",
           "sha256": "7489ec14f0fc12fc082894a0b3c3bcc6d085499fa8381b7c48b2b9474adaaf6b",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/handlers.lua",
           "source_path": "template/src/lib/lock/handlers.lua",
           "sha256": "83cecfb937475793aa5d75c888907bccef62e4adff763708350a6f91e2df58aa",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/ledger.lua",
           "source_path": "template/src/lib/lock/ledger.lua",
           "sha256": "260e7e17ab55ed835dfe8a5f9f42593afac7088fd13f95954329c7f28ec13d2a",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/manage.lua",
           "source_path": "template/src/lib/lock/manage.lua",
           "sha256": "ebdb8fb961f88fe73fc100e7aa154b7c4f558e415f5fd478421d2f1ff3342829",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/programming.lua",
           "source_path": "template/src/lib/lock/programming.lua",
           "sha256": "ac84054a29a1dc189dd4fc6b90fea5615c22bbfb52d3c9f6d44dade3e308cb47",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/proxy.lua",
           "source_path": "template/src/lib/lock/proxy.lua",
           "sha256": "833835e89f7142e368c7d67dda3570c398e8b45dcea78b4d081ccff1e25b5002",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/sources.lua",
           "source_path": "template/src/lib/lock/sources.lua",
           "sha256": "3a13cd922364ca9a4ae7d74b1f4b279d40708498ef2f103ed55ec2a95f0e68c5",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/surface.lua",
           "source_path": "template/src/lib/lock/surface.lua",
           "sha256": "f2114b1a22e4aae7352a4de0df3f31eae4e68465ce57d08062e9cc1b3295e517",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/types.lua",
           "source_path": "template/src/lib/lock/types.lua",
           "sha256": "6e660d9656a4e2db21be75d7ac8e086cc6f48f7702336edb842018798c35b5ae",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/capabilities.xml",
           "source_path": "template/src/lib/lock/xml/capabilities.xml",
           "sha256": "8c5784e2e46cfa0b32d05b79dc66551ef412cc6ed950e8eefb9eefdd808bab6a",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/connection.xml",
           "source_path": "template/src/lib/lock/xml/connection.xml",
           "sha256": "4d7f2aaa862e31f8d11e3e1400ad3ef0eb2653f234c76fb2a87afc4acf974e5f",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/lock-code.xml",
           "source_path": "template/src/lib/lock/xml/lock-code.xml",
           "sha256": "308f49982d6397f3209a0082816b2fc739fa70969333f55ebb2835f0dcfeb03c",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/manage.xml",
           "source_path": "template/src/lib/lock/xml/manage.xml",
           "sha256": "ff6d8027023074978b9681378b677f663382e8b93bc1c4e2b5f8df7189dd00ee",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/properties.xml",
           "source_path": "template/src/lib/lock/xml/properties.xml",
           "sha256": "0948abcabfdc506e65504156fb5c0318d862477a47bd11a4782c2326e91243d4",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/lock/xml/relay.xml",
           "source_path": "template/src/lib/lock/xml/relay.xml",
           "sha256": "95015f776f30351957d5f709afe2a838981fb80f6a89faef8ae19e3f024191b5",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "test/lock_conformance.lua",
           "source_path": "template/test/lock_conformance.lua",
           "sha256": "6469b1af91c0b4c29b4c7dee385e86f5f939450ed782790fac50a18e0d6a95e7",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "test/lock_drivers.lua",
           "source_path": "template/test/lock_drivers.lua",
           "sha256": "36c0ec303e8943e7ce30c16c5257166768b006fc18c35d0fdf1c767f1502f814",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "test/lock_proxy_fake.lua",
           "source_path": "template/test/lock_proxy_fake.lua",
           "sha256": "3ee9c36468048157fafeaf0d50c8c3bc2375c316a0decd2bc94455b64fdc26dc",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "test/lock_rig.lua",
           "source_path": "template/test/lock_rig.lua",
           "sha256": "81bc4a7a8689f4d11d7454377dbdb7f6584f49e5653f7a346f9e5dab7de6a462",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "test/test_lock_conformance.lua",
           "source_path": "template/test/test_lock_conformance.lua",
           "sha256": "8067a877f8593c5f7f1bbf64284d805a5d4222d4f984ec2e2c656fc9e51b77b3",
-          "changes": "Unmodified copy"
+          "changes": "The lock library, approved as pending upstream: https://github.com/finitelabs/control4-driver-template/pull/345"
         },
         {
           "path": "src/lib/own-package.lua",
@@ -1273,6 +1273,24 @@
           "source_path": "template/test/test_own_package.lua",
           "sha256": "5b71aa066520aa55cebb50163b713c59e5cbe2f13930532febe08f55293f7824",
           "changes": "Owned by this project. Offered upstream and closed without merging: https://github.com/finitelabs/control4-driver-template/pull/378"
+        },
+        {
+          "path": "src/lib/variable-listeners.lua",
+          "source_path": "template/src/lib/variable-listeners.lua",
+          "sha256": "7622daa91b11623250690cf7f0df19201993ecbb8b1f620c5fd0849d523df5fc",
+          "changes": "Unmodified copy"
+        },
+        {
+          "path": "test/test_variable_listeners.lua",
+          "source_path": "template/test/test_variable_listeners.lua",
+          "sha256": "0dbc13ddcd6fff56741c91eab41e10b4cfc6d3aa07e69f4f65ebc67839073327",
+          "changes": "Unmodified copy"
+        },
+        {
+          "path": "test/variable_fake.lua",
+          "source_path": "template/test/variable_fake.lua",
+          "sha256": "9696bccc167aa8208eaf920cb64a4aaaee69824d8bcb185ad767e60bb9c85dc1",
+          "changes": "Unmodified copy"
         }
       ]
     },

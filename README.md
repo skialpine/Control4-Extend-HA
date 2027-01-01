@@ -325,6 +325,11 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Fixed
+
+- Fixed HA Thermostat missing a change between Celsius and Fahrenheit made in
+  Control4 after a driver update.
+
 ## v2026122702 - 2026-12-27
 
 ### Fixed
