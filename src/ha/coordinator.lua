@@ -14,6 +14,7 @@ local Commissioning = require("ha.commissioning")
 local trust = require("ha.trust-certificate")
 local commissionPage = require("ha.commission-page")
 local notifications = require("ha.notifications")
+local tokenReminder = require("ha.token-reminder")
 local settings = require("ha.coordinator-settings")
 local updateSettings = require("lib.update-settings")
 local updates = require("extend.updates").new(DRIVER_GITHUB_REPO, {
@@ -241,6 +242,8 @@ local function configureSoon(property)
     -- is an explicit installer edit, even when the port number stays the same.
     if property == "HA Port" then
       persist:delete(settings.DISCOVERED_PORT)
+    elseif property == "HA Token" or property == "Long Lived Access Token" then
+      tokenReminder.edited()
     end
     SetTimer(S.APPLY_TIMER, 250, S.apply)
   end
@@ -283,6 +286,7 @@ local function stop()
     S.legacy = nil
   end
   pcall(CancelTimer, S.APPLY_TIMER)
+  tokenReminder.stop()
   if S.connection then
     if S.hub then
       S.hub:destroy()
@@ -319,7 +323,7 @@ local function lateInit()
     S.legacy = Legacy.new(S.hub)
     S.hub.legacy = S.legacy
     local currentHub, updateHub = S.hub, S.connection.onState
-    local reportedOnline, everOnline = false, false
+    local reportedOnline, lossReported = false, false
     S.connection.onState = function(state, detail)
       local status = connectionStatus[state] or detail
       if state == "retrying" then
@@ -362,11 +366,16 @@ local function lateInit()
         if not pcall(C4.FireEventByID, C4, event) then
           log:warn("Could not publish Home Assistant connection event %d", event)
         end
-        -- The first connection after start is not a reconnection.
-        if everOnline then
+        -- A connection the installer closed or changed is not a loss, and only
+        -- a loss is followed by a reconnection.
+        local lost = state == "retrying" or state == "rejected"
+        if reportedOnline and lossReported or not reportedOnline and lost then
           notifications.connection(reportedOnline)
         end
-        everOnline = everOnline or reportedOnline
+        lossReported = not reportedOnline and lost
+      end
+      if S.ready and S.hub == currentHub then
+        tokenReminder.connection(state)
       end
     end
     S.hub.commissioning = Commissioning.new(
