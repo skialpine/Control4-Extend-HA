@@ -20,6 +20,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2027010101 - 2027-01-01
+
 ### Fixed
 
 - Fixed HA Thermostat missing a change between Celsius and Fahrenheit made in
