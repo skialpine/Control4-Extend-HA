@@ -1080,19 +1080,17 @@ Connection, property and Programming IDs are unchanged.
 
 ## Lock library
 
-The Copier answers add `lock`, so HA Lock uses the template's `lib.lock` for its
-proxy, relay, commands, battery, Programming and Manage Lock. `ha.lock-adapter`
-is the adapter. It decodes the Home Assistant entity and gives the library its
-users, user changes and History from Lock Code Manager. `ha.lock-manage` and
-`ha.lock-sources` are gone.
+HA Lock uses the template's `lib.lock` for its proxy, relay, commands, battery,
+Programming and Manage Lock. `ha.lock-adapter` is the adapter. It decodes the
+Home Assistant entity and gives the library its users, user changes and History
+from Lock Code Manager. `ha.lock-manage` and `ha.lock-sources` are gone.
 
-**No template release has the library yet.** It comes from
+**No template release has the library yet.** Its files, and the sections about
+it in `CONTRIBUTING.md`, are pending upstream in
 [pull request 345](https://github.com/finitelabs/control4-driver-template/pull/345)
-at `59374f3`, which is v0.10.30 plus the library, so `_commit` in
-`.copier-answers.yml` names that commit. Every copy is as delivered. Take the
-library from the first release that has it, and check what changed since
-`59374f3`. Use `copier recopy` for that step: `copier update` also needs the old
-commit, which the template may not keep.
+at `59374f3`. A Copier update leaves the files alone. Once a release has the
+library, add `lock` to `vendor_modules` in `.copier-answers.yml`, take the files
+as delivered and check what changed since `59374f3`.
 
 `ha.lock-rules` holds what the Lock and the Coordinator agree on. It is apart
 from `ha.contract`, which every driver loads, so the other drivers don't carry
@@ -1149,3 +1147,32 @@ version a device runs, so an interrupted update is still tried again.
 upstream in
 [pull request 380](https://github.com/finitelabs/control4-driver-template/pull/380)
 at `d8b8df4`. Take them as delivered once that request merges or closes.
+
+## Finite Labs v0.10.33
+
+The Copier answers name a release again, not the commit of pull request 345. The
+example light is unchanged from v0.10.30, so there is nothing to import.
+
+| Upstream PRs | Adoption and checks                                                                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 381, 382     | `lib.variable-listeners` follows a variable again after the driver it belongs to updates. HA Thermostat uses it, through the thermostat library, for the temperature scale. |
+| 383          | A directive can be a row of a Markdown table. No guide here needs one.                                                                                                      |
+
+Two modules here follow other drivers' variables themselves:
+`ha.connected-light` follows a linked light and `ha.alarm-zones` the variables
+of suite drivers. Pull request 381 measured that a light's variables are still
+heard after an update. A suite driver's own variables weren't measured. Neither
+is known to stop, so neither moves to the library.
+
+## Extend Template v0.0.22 to v0.0.27
+
+Nothing in this project changes what it does.
+
+- `extend.fan` can offer a direction and a preset speed at turn-on. HA Fan
+  declares `can_reverse` false and passes no `startsAtPreset`.
+- `extend.button_links` can remove a link. Nothing here does.
+- `extend.observed_light` replaces `colored` with `light`. `ha.connected-light`
+  used neither.
+- `extend.binary`, `extend.frames`, `extend.keypad_lights`,
+  `extend.link_lights`, `extend.observed_keypad`, `extend.observed_motion` and
+  `extend.scenes` are installed but unused.

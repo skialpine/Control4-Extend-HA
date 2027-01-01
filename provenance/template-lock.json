@@ -1,14 +1,13 @@
 {
   "repository": "https://github.com/finitelabs/control4-driver-template.git",
-  "revision": "59374f3d3b98dd4fe5f1184b9d7e620502bf1180",
-  "tag_at_generation": "v0.10.30-27-g59374f3",
+  "revision": "025e83b77142961f7a349c7382f2967d7b586f8a",
+  "tag_at_generation": "v0.10.33",
   "copier_version": "9.19.1",
   "vendor_modules": [
     "light",
     "ui",
     "thermostat",
-    "blind",
-    "lock"
+    "blind"
   ],
   "cloud_diagnostics": false,
   "distribution": "oss"
