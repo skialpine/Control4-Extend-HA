@@ -325,6 +325,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2027010103 - 2027-01-01
+
 ### Changed
 
 - **Notify when disconnected** now also covers a rejected access token. It
