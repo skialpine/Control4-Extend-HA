@@ -229,6 +229,18 @@
         </items>
         <description>Send a notification when the connection to Home Assistant comes back.</description>
       </property>
+      <property>
+        <name>Notify when the access token is rejected</name>
+        <type>LIST</type>
+        <default>Push</default>
+        <items>
+          <item>Off</item>
+          <item>Push</item>
+          <item>Email</item>
+          <item>Push and email</item>
+        </items>
+        <description>Send a notification when Home Assistant rejects a token that worked before, then one a day for a week until the driver connects again.</description>
+      </property>
     </properties>
     <tabs>
       <tab name="Quick Setup" file="html/index.html" />

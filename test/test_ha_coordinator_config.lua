@@ -301,9 +301,118 @@ socket = openSocket(1)
 T.eq("driver teardown and reload create no transition", fired, { 1, 2, 1, 2, 1 })
 authenticate(socket)
 T.eq("reloaded driver reports its own first authentication", fired, { 1, 2, 1, 2, 1, 1 })
-T.eq("a reloaded driver's first connection is not announced either", #pushed, 4)
+T.eq("neither changed settings nor a reloaded driver's first connection is announced", #pushed, 2)
+
+T.section("the installer's own disconnect is not announced as a loss")
+pushed = {}
+EC.WS_DISCONNECT()
+T.eq("the event still fires", fired[#fired], 2)
+EC.WS_CONNECT()
+socket = openSocket(3001)
+authenticate(socket)
+T.eq("connected again", fired[#fired], 1)
+T.eq("neither notifies", pushed, {})
+
+T.section("a rejected access token is announced, then daily for a week")
+local DAY, REJECTED = 24 * 60 * 60, "Home Assistant rejected the access token"
+Properties["Notify when disconnected"], Properties["Notify when reconnected"] = "Off", "Off"
+Properties["Notify when the access token is rejected"] = "Push"
+local realTime, now = os.time, os.time()
+os.time = function(date)
+  return date and realTime(date) or now
+end
+local function days(count)
+  for _ = 1, count do
+    now = now + DAY
+    clock.run(DAY * 1000)
+  end
+end
+local function reject()
+  receive(socket, '{"type":"auth_required"}')
+  receive(socket, '{"type":"auth_invalid"}')
+end
+-- Home Assistant closes a session whose token was deleted, then rejects it.
+local function deleteToken()
+  OnConnectionStatusChanged(socket.netBinding, socket.port, "OFFLINE")
+  socket = openSocket(4000)
+  reject()
+end
+local function replaceToken()
+  OnPropertyChanged("HA Token")
+  clock.run(250)
+  socket = openSocket(3001)
+end
+local function restart()
+  OnDriverDestroyed()
+  ShimPersistLand()
+  require("lib.persist")._persist = {}
+  clock.run(3000)
+  OnDriverInit()
+  OnDriverLateInit()
+  socket = openSocket(1)
+end
+deleteToken()
+T.eq("at once", pushed, { REJECTED })
+days(2)
+T.eq("then once a day", #pushed, 3)
+restart()
+reject()
+T.eq("a restart sends no extra one", #pushed, 3)
+replaceToken()
+reject()
+T.eq("nor does another rejected token", #pushed, 3)
+days(10)
+T.eq("for a week", #pushed, 8)
+restart()
+reject()
+days(2)
+T.eq("and no more, even after a restart", #pushed, 8)
+
+pushed = {}
+replaceToken()
+authenticate(socket)
+deleteToken()
+replaceToken()
+authenticate(socket)
+days(2)
+T.eq("connecting again stops them", pushed, { REJECTED })
+
+pushed = {}
+deleteToken()
+EC.WS_DISCONNECT()
+days(2)
+T.eq("so does disconnecting", pushed, { REJECTED })
+
+pushed = {}
+replaceToken()
+reject()
+days(2)
+T.eq("a token that has not worked since sends nothing", pushed, {})
+
+replaceToken()
+authenticate(socket)
+replaceToken()
+reject()
+days(2)
+T.eq("nor does a wrong one entered while connected", pushed, {})
+
+replaceToken()
+authenticate(socket)
+restart()
+reject()
+T.eq("one deleted while the controller was off is announced", pushed, { REJECTED })
+
+pushed = {}
+replaceToken()
+authenticate(socket)
+Properties["Notify when the access token is rejected"] = "Off"
+deleteToken()
+days(2)
+T.eq("Off sends nothing", pushed, {})
+os.time = realTime
 C4.SendToDevice = sendToDevice
 ShimResetDevices()
+Properties["Notify when the access token is rejected"] = nil
 Properties["Notify when disconnected"], Properties["Notify when reconnected"] = nil, nil
 
 T.section("an in-place upgrade carries the original connection into the shared form")

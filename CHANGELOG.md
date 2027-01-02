@@ -20,6 +20,19 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+### Added
+
+- **HA Extend Connector** has **Notify when the access token is rejected**, set
+  to **Push** by default. When Home Assistant rejects a token that worked
+  before, it sends a notification that says how to fix it, then one a day for a
+  week until the driver connects again.
+
+### Fixed
+
+- Fixed **Notify when disconnected** and **Notify when reconnected** sending a
+  notification when you disconnect HA Extend Connector or change its connection
+  settings yourself.
+
 ## v2027010101 - 2027-01-01
 
 ### Fixed
