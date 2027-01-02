@@ -4,7 +4,7 @@
 local persist = require("lib.persist")
 local notifications = require("ha.notifications")
 
-local M = { SETTING = "Notify when the access token is rejected" }
+local M = {}
 
 -- The timer, and the saved state: "accepted" once the token has worked, then
 -- { due = os.time() of the next notification, left = how many } once rejected.
@@ -16,7 +16,7 @@ local DAY = 24 * 60 * 60
 local function send()
   local name = notifications.deviceName()
   notifications.notify(
-    M.SETTING,
+    "Notify when disconnected",
     "Home Assistant rejected the access token",
     name
       .. " can't sign in to Home Assistant, so Control4 can't control its devices. Create a new long-lived access token"
