@@ -314,9 +314,9 @@ T.eq("connected again", fired[#fired], 1)
 T.eq("neither notifies", pushed, {})
 
 T.section("a rejected access token is announced, then daily for a week")
-local DAY, REJECTED = 24 * 60 * 60, "Home Assistant rejected the access token"
-Properties["Notify when disconnected"], Properties["Notify when reconnected"] = "Off", "Off"
-Properties["Notify when the access token is rejected"] = "Push"
+local DAY = 24 * 60 * 60
+local LOST, REJECTED = "Home Assistant disconnected", "Home Assistant rejected the access token"
+Properties["Notify when disconnected"], Properties["Notify when reconnected"] = "Push", "Off"
 local realTime, now = os.time, os.time()
 os.time = function(date)
   return date and realTime(date) or now
@@ -352,21 +352,21 @@ local function restart()
   socket = openSocket(1)
 end
 deleteToken()
-T.eq("at once", pushed, { REJECTED })
+T.eq("at once", pushed, { LOST, REJECTED })
 days(2)
-T.eq("then once a day", #pushed, 3)
+T.eq("then once a day", pushed, { LOST, REJECTED, REJECTED, REJECTED })
 restart()
 reject()
-T.eq("a restart sends no extra one", #pushed, 3)
+T.eq("a restart sends no extra one", #pushed, 4)
 replaceToken()
 reject()
-T.eq("nor does another rejected token", #pushed, 3)
+T.eq("nor does another rejected token", #pushed, 4)
 days(10)
-T.eq("for a week", #pushed, 8)
+T.eq("for a week", #pushed, 9)
 restart()
 reject()
 days(2)
-T.eq("and no more, even after a restart", #pushed, 8)
+T.eq("and no more, even after a restart", #pushed, 9)
 
 pushed = {}
 replaceToken()
@@ -375,13 +375,13 @@ deleteToken()
 replaceToken()
 authenticate(socket)
 days(2)
-T.eq("connecting again stops them", pushed, { REJECTED })
+T.eq("connecting again stops them", pushed, { LOST, REJECTED })
 
 pushed = {}
 deleteToken()
 EC.WS_DISCONNECT()
 days(2)
-T.eq("so does disconnecting", pushed, { REJECTED })
+T.eq("so does disconnecting", pushed, { LOST, REJECTED })
 
 pushed = {}
 replaceToken()
@@ -405,14 +405,13 @@ T.eq("one deleted while the controller was off is announced", pushed, { REJECTED
 pushed = {}
 replaceToken()
 authenticate(socket)
-Properties["Notify when the access token is rejected"] = "Off"
+Properties["Notify when disconnected"] = "Off"
 deleteToken()
 days(2)
 T.eq("Off sends nothing", pushed, {})
 os.time = realTime
 C4.SendToDevice = sendToDevice
 ShimResetDevices()
-Properties["Notify when the access token is rejected"] = nil
 Properties["Notify when disconnected"], Properties["Notify when reconnected"] = nil, nil
 
 T.section("an in-place upgrade carries the original connection into the shared form")
