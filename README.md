@@ -328,7 +328,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 ### Changed
 
 - **Notify when disconnected** now also covers a rejected access token. It
-  replaces the separate **Notify when the access token is rejected** setting.
+  replaces the separate **Notify when the access token is rejected** setting. It
+  is **Off** by default, so turn it on to be told about either.
 
 ## v2027010102 - 2027-01-01
 
