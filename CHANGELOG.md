@@ -20,6 +20,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 
 ## Unreleased
 
+## v2027010102 - 2027-01-01
+
 ### Added
 
 - **HA Extend Connector** has **Notify when the access token is rejected**, set
